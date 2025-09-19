@@ -1,0 +1,36 @@
+@API_HOST=localhost
+@API_PORT=3000
+
+###
+GET / HTTP/1.1
+Host: {{API_HOST}}:{{API_PORT}}
+
+###
+GET /api/mainframe/get-member HTTP/1.1
+Host: {{API_HOST}}:{{API_PORT}}
+Content-Type: application/json
+
+{
+  "library": "A.LIB.PROGRAM",
+  "member": "CDIOE09",
+  "outputPath": "C:\\Users\\X13615\\Desktop"
+}
+
+###
+GET /api/mainframe/get-dataset HTTP/1.1
+Host: {{API_HOST}}:{{API_PORT}}
+Content-Type: application/json
+
+{
+  "datasetName": "D.CDC.G01SN.CDC.CDCPSCP.REPORT",
+  "outputPath": "C:\\Users\\X13615\\Desktop"
+}
+
+###
+GET http://localhost:3000/api/mainframe/get-dataset HTTP/1.1
+Content-Type: application/json
+
+{
+  "datasetName": "D.CDC.G01SN.CDC.CDCPSCP.REPORT",
+  "outputPath": "C:\\Users\\X13615\\Desktop"
+}

@@ -1,0 +1,13 @@
+{
+  "servers": {
+    "mainframe-mcp": {
+      "type": "stdio",
+      "command": "C:\\Users\\x13615\\Downloads\\mainframe-project\\mcp\\.venv\\Scripts\\fastmcp.exe",
+      "args": [
+        "run",
+        "C:\\Users\\x13615\\Downloads\\mainframe-project\\mcp\\main.py"
+      ]
+    }
+  },
+  "inputs": []
+}
