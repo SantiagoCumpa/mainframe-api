@@ -13,13 +13,13 @@ export const getConfig = (): ServerConfig => {
 type CredentialConfig = {
   USER: string;
   PASSWORD: string;
-  HOST: string;
+  MAINFRAME_HOST: string;
 };
 
 export const getCredentials = (): CredentialConfig => {
   return {
     USER: process.env.USER || '',
     PASSWORD: process.env.PASSWORD || '',
-    HOST: process.env.HOST || '',
+    MAINFRAME_HOST: process.env.MAINFRAME_HOST || '',
   };
 };

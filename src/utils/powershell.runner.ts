@@ -15,10 +15,6 @@ export class PowerShellRunner {
         (error, stdout, stderr) => {
           const result: PowerShellResult = JSON.parse(stdout);
 
-          console.log(scriptPath, args);
-
-          console.log(result, error, stderr);
-
           if (error) {
 
             const err = new PowerShellError(

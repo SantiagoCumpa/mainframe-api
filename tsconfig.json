@@ -20,6 +20,9 @@
       "@routers/*": [
         "src/routers/*"
       ],
+      "@middleware/*": [
+        "src/middleware/*"
+      ],
       "@utils/*": [
         "src/utils/*"
       ],

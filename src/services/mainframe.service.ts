@@ -7,7 +7,7 @@ import { PowerShellRunner } from "@utils/powershell.runner";
 import { PowerShellResult } from '@typo/powershell.type';
 
 import { getCredentials } from "@config/env";
-const { USER, PASSWORD, HOST } = getCredentials();
+const { USER, PASSWORD, MAINFRAME_HOST } = getCredentials();
 
 export class MainframeService implements MainframeServiceInterface {
 
@@ -24,7 +24,7 @@ export class MainframeService implements MainframeServiceInterface {
       const args = [
         '-u', USER,
         '-p', PASSWORD,
-        '-h', HOST,
+        '-h', MAINFRAME_HOST,
         '-d', datasetName,
         '-o', outputPath
       ];
@@ -46,7 +46,7 @@ export class MainframeService implements MainframeServiceInterface {
       const args = [
         '-u', USER,
         '-p', PASSWORD,
-        '-h', HOST,
+        '-h', MAINFRAME_HOST,
         '-l', library,
         '-m', member,
         '-o', outputPath

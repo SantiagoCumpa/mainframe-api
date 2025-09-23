@@ -1,7 +1,7 @@
 import Express from 'express';
 import { Response, Request } from 'express';
-import { mainframeRouter } from './routers/mainframe.router';
-import { errorMiddleware } from './middleware/error.middleware';
+import { mainframeRouter } from '@routers/mainframe.router';
+import { errorMiddleware } from '@middleware/error.middleware';
 
 export const initApp = (host: string, port: number): void => {
   const app = Express();
