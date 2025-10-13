@@ -8,7 +8,6 @@ export function errorMiddleware(
   res: Response,
   next: NextFunction
 ) {
-  console.error(err);
 
   if (err instanceof PowerShellError) {
     const resError = {

@@ -1,7 +1,8 @@
-import { Request, Response } from "express";
+import { NextFunction, Request, Response } from "express";
 
 import { MainframeControllerInterface } from "@interfaces/mainframe.interface";
 import { MainframeService } from "@services/mainframe.service";
+import { PowerShellError } from "@/utils/errors/powershell.error";
 
 export class MainframeController implements MainframeControllerInterface {
   private _mainframeService: MainframeService;
@@ -13,7 +14,7 @@ export class MainframeController implements MainframeControllerInterface {
     this.getMember = this.getMember.bind(this);
   }
 
-  async getMember(req: Request, res: Response): Promise<void> {
+  async getMember(req: Request, res: Response, next: NextFunction): Promise<void> {
     const { library, member, outputPath } = req.body;
 
     try {
@@ -21,11 +22,15 @@ export class MainframeController implements MainframeControllerInterface {
 
       res.json(result);
     } catch (error: any) {
+      if (error instanceof PowerShellError) {
+        next();
+      }
+
       throw new Error('Internal Server Error - Error fetching member');
     }
   }
 
-  async getDataset(req: Request, res: Response): Promise<void> {
+  async getDataset(req: Request, res: Response, next: NextFunction): Promise<void> {
     const { datasetName, outputPath } = req.body;
 
     try {
@@ -33,7 +38,10 @@ export class MainframeController implements MainframeControllerInterface {
 
       res.json(result);
     } catch (error) {
-      console.log(error);
+      if (error instanceof PowerShellError) {
+        next();
+      }
+
       throw new Error('Internal Server Error - Error fetching dataset');
     }
   }

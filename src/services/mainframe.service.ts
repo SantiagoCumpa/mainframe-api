@@ -7,6 +7,7 @@ import { PowerShellRunner } from "@utils/powershell.runner";
 import { PowerShellResult } from '@typo/powershell.type';
 
 import { getCredentials } from "@config/env";
+import { PowerShellError } from '@/utils/errors/powershell.error';
 const { USER, PASSWORD, MAINFRAME_HOST } = getCredentials();
 
 export class MainframeService implements MainframeServiceInterface {
@@ -35,7 +36,6 @@ export class MainframeService implements MainframeServiceInterface {
 
       return result;
     } catch (error) {
-      console.error(error);
       throw error;
     }
   }
@@ -57,7 +57,6 @@ export class MainframeService implements MainframeServiceInterface {
 
       return result;
     } catch (error) {
-      console.error(error);
       throw error;
     }
   }

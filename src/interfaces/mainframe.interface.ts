@@ -1,4 +1,4 @@
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
 
 import { PowerShellResult } from '@typo/powershell.type';
 
@@ -8,6 +8,6 @@ export interface MainframeServiceInterface {
 }
 
 export interface MainframeControllerInterface {
-  getDataset(req: Request, res: Response): Promise<void>;
-  getMember(req: Request, res: Response): Promise<void>;
+  getDataset(req: Request, res: Response, next: NextFunction): Promise<void>;
+  getMember(req: Request, res: Response, next: NextFunction): Promise<void>;
 }
